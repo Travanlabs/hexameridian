@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hexameridian — Mega City of the Future</title>
+  <meta name="description" content="Hexameridian is a next-generation self-sustaining mega city located along the Volta Lake in Ghana — a visionary fusion of luxury, innovation, and African heritage." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+  <style>
+  /* ================================================
+     HEXAMERIDIAN · FULLY RESPONSIVE STYLESHEET
+     Breakpoints: 480 | 640 | 768 | 1024 | 1280+
+  ================================================ */
+
+  :root {
+    --gold:        #C9A84C;
+    --gold-light:  #E8C97A;
+    --gold-dark:   #8C6F2E;
+    --black:       #0A0A0A;
+    --near-black:  #111111;
+    --dark:        #1A1A1A;
+    --off-white:   #F4F0E8;
+    --white:       #FFFFFF;
+    --green:       #2D5A3D;
+    --teal:        #1B4D5C;
+
+    --ff-display: 'Bebas Neue', sans-serif;
+    --ff-serif:   'Cormorant Garamond', serif;
+    --ff-body:    'DM Sans', sans-serif;
+
+    --ease: cubic-bezier(0.25,0.46,0.45,0.94);
+
+    /* Fluid spacing scale */
+    --sp-xs:  clamp(8px,  1.5vw, 12px);
+    --sp-sm:  clamp(16px, 2vw,   24px);
+    --sp-md:  clamp(24px, 3vw,   40px);
+    --sp-lg:  clamp(40px, 5vw,   80px);
+    --sp-xl:  clamp(60px, 8vw,   120px);
+  }
+
+  /* ── RESET ───────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: var(--ff-body);
+    font-weight: 300;
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a   { text-decoration: none; color: inherit; }
+  ul  { list-style: none; }
+
+  /* ── CONTAINERS ───────────────────────────── */
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 48px);
+  }
+  .container-wide {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 48px);
+  }
+
+  /* ── SHARED TYPOGRAPHIC TOKENS ───────────── */
+  .section-label {
+    display: block;
+    font-family: var(--ff-body);
+    font-size: clamp(0.6rem, 1.2vw, 0.72rem);
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: clamp(16px, 2vw, 24px);
+  }
+  .section-label.light { color: var(--gold-light); }
+
+  .section-title {
+    font-family: var(--ff-serif);
+    font-size: clamp(2rem, 5.5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--off-white);
+    margin-bottom: clamp(28px, 4vw, 56px);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-title.light { color: var(--white); }
+
+  /* ── REVEAL ANIMATION ─────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── BUTTONS ──────────────────────────────── */
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    padding: clamp(11px,1.4vw,14px) clamp(24px,3vw,36px);
+    font-family: var(--ff-body);
+    font-size: clamp(0.7rem, 1.2vw, 0.78rem);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.3s, transform 0.3s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,.5);
+    color: var(--gold);
+    padding: clamp(11px,1.4vw,14px) clamp(24px,3vw,36px);
+    font-family: var(--ff-body);
+    font-size: clamp(0.7rem, 1.2vw, 0.78rem);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: border-color 0.3s, background 0.3s;
+    white-space: nowrap;
+  }
+  .btn-ghost:hover { border-color: var(--gold); background: rgba(201,168,76,.08); }
+
+  /* ================================================
+     NAVIGATION
+  ================================================ */
+  #navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    transition: background 0.4s var(--ease);
+  }
+  #navbar.scrolled {
+    background: rgba(10,10,10,.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201,168,76,.12);
+  }
+
+  .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: clamp(16px,2.5vw,28px) clamp(20px,4vw,48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: padding 0.4s var(--ease);
+  }
+  #navbar.scrolled .nav-inner { padding-top: 14px; padding-bottom: 14px; }
+
+  /* Logo */
+  .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .logo-hex { font-size: clamp(1.2rem,2.5vw,1.6rem); color: var(--gold); line-height: 1; }
+  .logo-hex.large { font-size: 2.4rem; }
+  .logo-text {
+    font-family: var(--ff-display);
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    letter-spacing: 0.15em;
+    color: var(--white);
+  }
+
+  /* Desktop links */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 40px);
+  }
+  .nav-links li a {
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,.7);
+    transition: color 0.3s;
+  }
+  .nav-links li a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+    padding: 9px 20px !important;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    transition: background 0.3s, transform 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 201;
+  }
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--off-white);
+    border-radius: 2px;
+    transition: transform 0.35s var(--ease), opacity 0.25s;
+    transform-origin: center;
+  }
+  .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Mobile overlay menu */
+  @media (max-width: 767px) {
+    .hamburger { display: flex; }
+
+    .nav-links {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,10,10,.98);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease);
+      z-index: 200;
+    }
+    .nav-links.open { opacity: 1; pointer-events: auto; }
+    .nav-links li a { font-size: 1.1rem; letter-spacing: 0.18em; color: var(--off-white); }
+    .nav-cta { padding: 12px 32px !important; font-size: 1rem !important; }
+  }
+
+  /* ================================================
+     HERO
+  ================================================ */
+  #hero {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0A0A0A 0%, #0F1A12 45%, #0A1520 100%);
+  }
+
+  .hex-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(60deg,  rgba(201,168,76,.04) 0, rgba(201,168,76,.04) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(-60deg, rgba(201,168,76,.04) 0, rgba(201,168,76,.04) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(0deg,   rgba(201,168,76,.02) 0, rgba(201,168,76,.02) 1px, transparent 1px, transparent 40px);
+    animation: gridShift 22s linear infinite;
+  }
+  @keyframes gridShift { to { transform: translateY(40px); } }
+
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 50%, rgba(201,168,76,.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(27,77,92,.2) 0%, transparent 70%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 860px;
+    padding: clamp(100px,12vh,140px) clamp(20px,5vw,60px) clamp(120px,14vh,160px);
+    text-align: center;
+    animation: heroUp 1.2s var(--ease) both;
+  }
+  @keyframes heroUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+
+  .hero-eyebrow {
+    font-size: clamp(0.6rem, 1.4vw, 0.72rem);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: clamp(16px,2.5vw,28px);
+    animation: heroUp 1.2s 0.15s var(--ease) both;
+  }
+
+  .hero-title {
+    font-family: var(--ff-display);
+    font-size: clamp(3rem, 12vw, 9.5rem);
+    line-height: 0.88;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: clamp(16px,2vw,24px);
+    animation: heroUp 1.2s 0.25s var(--ease) both;
+  }
+  .title-line { display: block; }
+  .title-line.accent {
+    font-family: var(--ff-serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(2rem, 8vw, 7rem);
+    letter-spacing: 0.02em;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: clamp(0.9rem, 1.8vw, 1.08rem);
+    color: rgba(244,240,232,.62);
+    max-width: 560px;
+    margin: 0 auto clamp(28px,4vw,44px);
+    line-height: 1.75;
+    animation: heroUp 1.2s 0.35s var(--ease) both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: clamp(10px,2vw,16px);
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: heroUp 1.2s 0.5s var(--ease) both;
+  }
+
+  /* Hero stats bar */
+  .hero-stats {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    background: rgba(10,10,10,.7);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(201,168,76,.13);
+    padding: clamp(14px,2vw,22px) 0;
+    margin-top: auto;
+  }
+  .stat {
+    padding: 0 clamp(20px,4vw,52px);
+    text-align: center;
+  }
+  .stat-num {
+    display: block;
+    font-family: var(--ff-display);
+    font-size: clamp(1.6rem,4vw,2.4rem);
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .stat-label {
+    font-size: clamp(0.58rem,1vw,0.68rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,.45);
+  }
+  .stat-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(201,168,76,.2);
+  }
+  @media (max-width: 480px) {
+    .stat-divider { display: none; }
+    .stat { padding: 10px 16px; border-bottom: 1px solid rgba(201,168,76,.08); width: 100%; }
+    .hero-stats { flex-direction: column; gap: 0; }
+  }
+
+  /* Scroll cue — hide on very small screens */
+  .hero-scroll-cue {
+    position: absolute;
+    bottom: clamp(80px,10vh,110px);
+    left: clamp(24px,4vw,50px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 3;
+  }
+  .hero-scroll-cue span {
+    writing-mode: vertical-rl;
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    color: rgba(201,168,76,.55);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(201,168,76,.6), transparent);
+    animation: sLine 2s ease infinite;
+  }
+  @keyframes sLine { 0%,100%{opacity:.3;} 50%{opacity:1;} }
+  @media (max-width: 640px) { .hero-scroll-cue { display: none; } }
+
+  /* ================================================
+     VISION
+  ================================================ */
+  #vision {
+    padding: var(--sp-xl) 0;
+    background: var(--off-white);
+  }
+  #vision .section-label  { color: var(--gold-dark); }
+  #vision .section-title  { color: var(--near-black); }
+  #vision .section-title em { color: var(--gold-dark); }
+
+  .vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px,6vw,80px);
+    align-items: start;
+  }
+  @media (max-width: 900px) { .vision-grid { grid-template-columns: 1fr; } }
+
+  .vision-body {
+    font-size: clamp(0.88rem,1.5vw,1rem);
+    color: #484848;
+    line-height: 1.8;
+    margin-bottom: 18px;
+  }
+  .vision-body strong { color: var(--near-black); font-weight: 500; }
+
+  .vision-quote {
+    border-left: 3px solid var(--gold-dark);
+    padding-left: clamp(16px,2vw,24px);
+    margin-top: clamp(24px,3vw,40px);
+  }
+  .vision-quote p {
+    font-family: var(--ff-serif);
+    font-size: clamp(1.05rem,1.8vw,1.25rem);
+    font-style: italic;
+    color: var(--near-black);
+    line-height: 1.6;
+  }
+  .vision-quote cite {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--gold-dark);
+    font-style: normal;
+  }
+
+  .vision-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(12px,2vw,24px);
+  }
+  @media (max-width: 480px) { .vision-pillars { grid-template-columns: 1fr; } }
+
+  .pillar {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,.06);
+    padding: clamp(20px,2.5vw,30px) clamp(16px,2vw,24px);
+    border-radius: 3px;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .pillar:hover { box-shadow: 0 8px 28px rgba(0,0,0,.08); transform: translateY(-2px); }
+  .pillar-icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .pillar h3 {
+    font-family: var(--ff-serif);
+    font-size: clamp(0.95rem,1.5vw,1.1rem);
+    font-weight: 600;
+    color: var(--near-black);
+    margin-bottom: 7px;
+  }
+  .pillar p { font-size: clamp(0.78rem,1.2vw,0.86rem); color: #666; line-height: 1.6; }
+
+  /* ================================================
+     ZONES
+  ================================================ */
+  #zones {
+    position: relative;
+    padding: var(--sp-xl) 0;
+    overflow: hidden;
+  }
+  .zones-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0F1A12 0%, #0A1520 100%);
+  }
+  #zones .container { position: relative; z-index: 1; }
+
+  .zones-row {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 1px;
+    background: rgba(201,168,76,.1);
+    border: 1px solid rgba(201,168,76,.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  @media (max-width: 900px) { .zones-row { grid-template-columns: 1fr; } }
+
+  .zone-card {
+    background: rgba(10,10,10,.82);
+    padding: clamp(28px,4vw,52px) clamp(20px,3vw,36px);
+    position: relative;
+    transition: background 0.4s;
+  }
+  .zone-card:hover { background: rgba(20,20,20,.95); }
+  .zone-card--featured {
+    background: rgba(201,168,76,.05);
+    border-left:  2px solid rgba(201,168,76,.25);
+    border-right: 2px solid rgba(201,168,76,.25);
+  }
+  @media (max-width: 900px) {
+    .zone-card--featured { border-left:none; border-right:none; border-top:2px solid rgba(201,168,76,.25); border-bottom:2px solid rgba(201,168,76,.25); }
+  }
+
+  .zone-number {
+    font-family: var(--ff-display);
+    font-size: clamp(2.5rem,5vw,4.5rem);
+    color: rgba(201,168,76,.12);
+    position: absolute;
+    top: 16px; right: 20px;
+    line-height: 1;
+  }
+  .zone-card h3 {
+    font-family: var(--ff-serif);
+    font-size: clamp(1.2rem,2vw,1.55rem);
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .zone-subtitle {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .zone-card > p { font-size: 0.86rem; color: rgba(244,240,232,.58); line-height: 1.72; margin-bottom: 18px; }
+  .zone-card ul li {
+    font-size: 0.8rem;
+    color: rgba(244,240,232,.46);
+    padding: 5px 0 5px 16px;
+    border-bottom: 1px solid rgba(201,168,76,.07);
+    position: relative;
+  }
+  .zone-card ul li::before { content:'—'; position:absolute; left:0; color:var(--gold); font-size:0.68rem; }
+
+  /* ================================================
+     DISTRICTS
+  ================================================ */
+  #districts {
+    padding: var(--sp-xl) 0;
+    background: var(--near-black);
+  }
+
+  .districts-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: clamp(14px,2vw,24px);
+  }
+  @media (max-width: 900px)  { .districts-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 560px)  { .districts-grid { grid-template-columns: 1fr; } }
+
+  .district-card {
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,.04);
+    padding: clamp(22px,3vw,38px) clamp(18px,2.5vw,28px);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.35s, box-shadow 0.35s;
+  }
+  .district-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity:0; transition: opacity 0.4s;
+  }
+  .district-card:hover { border-color:rgba(201,168,76,.22); transform:translateY(-4px); box-shadow:0 16px 44px rgba(0,0,0,.45); }
+  .district-card:hover::before { opacity:1; }
+
+  .district-num { font-size:0.62rem; letter-spacing:0.25em; color:var(--gold); margin-bottom:14px; font-weight:500; }
+  .district-icon { font-size:1.8rem; margin-bottom:14px; }
+  .district-card h3 {
+    font-family: var(--ff-serif);
+    font-size: clamp(1rem,1.6vw,1.2rem);
+    font-weight:600; color:var(--off-white); margin-bottom:10px; line-height:1.3;
+  }
+  .district-card > p { font-size:0.83rem; color:rgba(244,240,232,.5); line-height:1.72; margin-bottom:18px; }
+  .district-tag {
+    display:inline-block;
+    background:rgba(201,168,76,.1);
+    border:1px solid rgba(201,168,76,.2);
+    color:var(--gold);
+    font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase;
+    padding:4px 11px; border-radius:2px;
+  }
+
+  /* ================================================
+     IMPACT
+  ================================================ */
+  #impact {
+    position: relative;
+    padding: var(--sp-xl) 0;
+    overflow: hidden;
+  }
+  .impact-bg { position:absolute; inset:0; background:linear-gradient(180deg,#0A1520 0%,#0F1A12 100%); }
+  #impact .container { position:relative; z-index:1; }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: clamp(24px,4vw,48px);
+  }
+  @media (max-width: 900px) { .impact-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 480px) { .impact-grid { grid-template-columns: 1fr; } }
+
+  .impact-item { padding: clamp(20px,3vw,36px) 0; border-top: 1px solid rgba(201,168,76,.14); }
+  .impact-icon { font-size:1.7rem; margin-bottom:14px; }
+  .impact-item h3 { font-family:var(--ff-serif); font-size:clamp(1rem,1.6vw,1.15rem); font-weight:600; color:var(--white); margin-bottom:9px; }
+  .impact-item p  { font-size:0.83rem; color:rgba(244,240,232,.52); line-height:1.72; }
+
+  /* ================================================
+     TRANSPORT
+  ================================================ */
+  #transport {
+    padding: var(--sp-xl) 0;
+    background: var(--off-white);
+  }
+  #transport .section-label { color:var(--gold-dark); }
+  #transport .section-title { color:var(--near-black); margin-bottom:16px; }
+  #transport .section-title em { color:var(--gold-dark); }
+  .transport-lead { font-size:clamp(0.88rem,1.5vw,1rem); color:#555; max-width:420px; margin-bottom:clamp(28px,3vw,40px); line-height:1.75; }
+
+  .transport-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px,6vw,80px);
+    align-items: center;
+  }
+  @media (max-width: 860px) { .transport-grid { grid-template-columns: 1fr; } }
+
+  .transport-modes { display:flex; flex-direction:column; gap:13px; }
+  .mode { display:flex; align-items:center; gap:13px; font-size:clamp(0.82rem,1.4vw,0.92rem); color:#444; }
+  .mode-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+  .mode-brt   { background:var(--gold); }
+  .mode-auto  { background:var(--teal); }
+  .mode-cycle { background:var(--green); }
+  .mode-walk  { background:#777; }
+  .mode-water { background:#3A7CA5; }
+
+  /* Hex diagram */
+  .hex-diagram {
+    position: relative;
+    width: clamp(260px,40vw,380px);
+    height: clamp(260px,40vw,380px);
+    margin: clamp(24px,4vw,0px) auto 0;
+  }
+  .hex-svg-lines { position:absolute; inset:0; width:100%; height:100%; }
+  .hex-center {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:clamp(60px,15%,82px); height:clamp(60px,15%,82px);
+    background:var(--gold);
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:0.55rem; font-weight:600; letter-spacing:0.04em; color:var(--black); z-index:2;
+    line-height:1.3;
+  }
+  .hex-arm {
+    position:absolute;
+    width:clamp(56px,14%,68px); height:clamp(56px,14%,68px);
+    clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:0.54rem; font-weight:600; letter-spacing:0.02em; color:var(--near-black);
+    background:#e8e0d0; border:1px solid rgba(201,168,76,.3);
+    transition:background 0.3s, color 0.3s; cursor:default; line-height:1.2;
+  }
+  .hex-arm:hover { background:var(--gold); color:var(--black); }
+  .hex-arm small { display:block; font-size:0.46rem; opacity:.7; }
+  /* ARM positioning using percentages for scaling */
+  .arm-1 { top:4%;  left:50%; transform:translateX(-50%); }
+  .arm-2 { top:26%; right:4%; }
+  .arm-3 { bottom:26%; right:4%; }
+  .arm-4 { bottom:4%; left:50%; transform:translateX(-50%); }
+  .arm-5 { bottom:26%; left:4%; }
+  .arm-6 { top:26%;  left:4%; }
+
+  /* ================================================
+     GALLERY / RENDERS
+  ================================================ */
+  #gallery {
+    padding: var(--sp-xl) 0 var(--sp-lg);
+    background: var(--black);
+    overflow: hidden;
+  }
+  #gallery .section-title { text-align:center; }
+
+  .gallery-marquee {
+    overflow: hidden;
+    margin-top: clamp(28px,4vw,52px);
+    -webkit-mask-image: linear-gradient(90deg,transparent,black 8%,black 92%,transparent);
+    mask-image: linear-gradient(90deg,transparent,black 8%,black 92%,transparent);
+  }
+  .marquee-track {
+    display: flex;
+    gap: clamp(14px,2vw,24px);
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  .marquee-track:hover { animation-play-state:paused; }
+  @keyframes marquee { to { transform:translateX(-50%); } }
+
+  .render-card { flex-shrink:0; width:clamp(240px,36vw,360px); }
+  .render-img {
+    width:100%; height:clamp(160px,22vw,240px);
+    border-radius:4px; margin-bottom:10px;
+    background-size:cover; background-position:center;
+    position:relative; overflow:hidden;
+  }
+  .render-img::before {
+    content:'⬡';
+    position:absolute; font-size:5rem;
+    color:rgba(201,168,76,.07);
+    top:50%; left:50%; transform:translate(-50%,-50%);
+  }
+  .render-img-1 { background:linear-gradient(135deg,#0F1A12 0%,#1A2F1A 50%,#0A1520 100%); }
+  .render-img-2 { background:linear-gradient(135deg,#1A1208 0%,#2A1E0A 50%,#0A0A0A 100%); }
+  .render-img-3 { background:linear-gradient(180deg,#0A1520 0%,#0D2030 50%,#0A1A2A 100%); }
+  .render-img-4 { background:linear-gradient(135deg,#0A1512 0%,#0F2018 50%,#071010 100%); }
+  .render-img-5 { background:linear-gradient(135deg,#10100A 0%,#1A1A0F 50%,#0A0A08 100%); }
+  .render-label { font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(244,240,232,.38); }
+
+  /* ================================================
+     LESSONS
+  ================================================ */
+  #lessons {
+    padding: var(--sp-xl) 0;
+    background: var(--off-white);
+  }
+  #lessons .section-label { color:var(--gold-dark); }
+  #lessons .section-title { color:var(--near-black); }
+  #lessons .section-title em { color:var(--gold-dark); }
+
+  .lessons-intro {
+    font-family: var(--ff-serif);
+    font-size: clamp(1.05rem,1.8vw,1.28rem);
+    color: #555; max-width:620px; line-height:1.72; margin-bottom:clamp(32px,5vw,60px);
+  }
+  .lessons-intro em { color:var(--gold-dark); font-style:italic; }
+
+  .lessons-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(14px,2.5vw,24px);
+  }
+  @media (max-width: 640px) { .lessons-row { grid-template-columns: 1fr; } }
+
+  .lesson { padding:clamp(24px,3vw,40px); border-radius:4px; }
+  .lesson--fail    { background:#FFF8F0; border:1px solid rgba(180,80,40,.15); }
+  .lesson--success { background:#F0F8F4; border:1px solid rgba(45,90,61,.2); }
+  .lesson-tag {
+    display:inline-block; font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase;
+    font-weight:500; padding:4px 12px; border-radius:2px; margin-bottom:14px;
+  }
+  .fail-tag    { background:rgba(180,80,40,.1); color:#B44E28; }
+  .success-tag { background:rgba(45,90,61,.12); color:#2D5A3D; }
+  .lesson h4 {
+    font-family:var(--ff-serif); font-size:clamp(1.1rem,1.8vw,1.3rem);
+    font-weight:600; color:var(--near-black); margin-bottom:10px;
+  }
+  .lesson p { font-size:0.86rem; color:#555; line-height:1.75; }
+
+  /* ================================================
+     CONTACT
+  ================================================ */
+  #contact {
+    position: relative;
+    padding: var(--sp-xl) 0;
+    overflow: hidden;
+  }
+  .contact-bg {
+    position:absolute; inset:0;
+    background:linear-gradient(135deg,#0A0A0A 0%,#0F1A12 50%,#0A1520 100%);
+  }
+  .contact-bg::after {
+    content:'HEXAMERIDIAN';
+    position:absolute; font-family:var(--ff-display);
+    font-size:clamp(8rem,18vw,20rem);
+    color:rgba(201,168,76,.025);
+    top:50%; left:50%; transform:translate(-50%,-50%);
+    white-space:nowrap; letter-spacing:0.05em; pointer-events:none;
+    user-select:none;
+  }
+  #contact .container { position:relative; z-index:1; }
+
+  .contact-intro {
+    font-family:var(--ff-serif);
+    font-size:clamp(1rem,1.8vw,1.22rem);
+    color:rgba(244,240,232,.58);
+    max-width:580px; line-height:1.74;
+    margin-bottom:clamp(32px,5vw,60px);
+  }
+
+  .contact-methods {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: clamp(12px,2vw,20px);
+    margin-bottom: clamp(24px,4vw,44px);
+  }
+  @media (max-width: 860px)  { .contact-methods { grid-template-columns: 1fr; max-width:460px; } }
+
+  .contact-card {
+    display:flex; align-items:flex-start; gap:clamp(14px,2vw,20px);
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(201,168,76,.12);
+    padding:clamp(20px,3vw,34px) clamp(18px,2.5vw,28px);
+    border-radius:4px;
+    transition:border-color 0.4s, background 0.4s, transform 0.3s;
+  }
+  .contact-card:hover { border-color:rgba(201,168,76,.35); background:rgba(201,168,76,.06); transform:translateY(-3px); }
+  .contact-card-icon { font-size:clamp(1.5rem,3vw,1.9rem); flex-shrink:0; margin-top:2px; }
+  .contact-card-body h3 { font-family:var(--ff-serif); font-size:clamp(1rem,1.6vw,1.12rem); color:var(--white); margin-bottom:4px; }
+  .contact-card-body p  { font-size:clamp(0.78rem,1.2vw,0.86rem); color:rgba(244,240,232,.5); margin-bottom:12px; word-break:break-all; }
+  .contact-action { font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); font-weight:500; }
+
+  .contact-also {
+    padding-top:clamp(20px,3vw,32px);
+    border-top:1px solid rgba(201,168,76,.1);
+    font-size:0.83rem; color:rgba(244,240,232,.38);
+  }
+  .contact-also a { color:var(--gold); text-decoration:underline; text-underline-offset:3px; }
+
+  /* ================================================
+     FOOTER
+  ================================================ */
+  #footer {
+    background:var(--black);
+    border-top:1px solid rgba(201,168,76,.1);
+    padding:clamp(40px,6vw,64px) 0 clamp(24px,3vw,40px);
+  }
+  .footer-top {
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:clamp(24px,4vw,48px);
+    margin-bottom:clamp(32px,5vw,56px);
+    flex-wrap:wrap;
+  }
+  .footer-brand { display:flex; flex-direction:column; gap:7px; }
+  .footer-name { font-family:var(--ff-display); font-size:clamp(1.3rem,3vw,1.7rem); letter-spacing:0.15em; color:var(--white); }
+  .footer-brand p { font-size:0.76rem; color:rgba(244,240,232,.3); letter-spacing:0.1em; }
+  .footer-links { display:flex; gap:clamp(18px,3vw,32px); flex-wrap:wrap; align-items:center; }
+  .footer-links a { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(244,240,232,.38); transition:color 0.3s; }
+  .footer-links a:hover { color:var(--gold); }
+  .footer-bottom {
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+    padding-top:clamp(16px,2vw,24px);
+    border-top:1px solid rgba(255,255,255,.04);
+    font-size:0.72rem; color:rgba(244,240,232,.22);
+  }
+  .footer-credit { color:rgba(201,168,76,.38); }
+
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ───────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-hex">⬡</span>
+        <span class="logo-text">HEXAMERIDIAN</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#districts">Districts</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="hex-grid"></div>
+      <div class="hero-glow"></div>
+    </div>
+
+    <div class="hero-scroll-cue">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Les.Build Architects · Ghana · Volta Lake</p>
+      <h1 class="hero-title">
+        <span class="title-line">THE CITY</span>
+        <span class="title-line accent">Of Tomorrow</span>
+        <span class="title-line">BEGINS TODAY</span>
+      </h1>
+      <p class="hero-sub">A self-sustaining mega city rooted in Afrofuturist design, ecological intelligence, and economic resilience — rising along the shores of Volta Lake.</p>
+      <div class="hero-actions">
+        <a href="#vision" class="btn-primary">Explore the Vision</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Development Arms</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Core Zones</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">∞</span>
+        <span class="stat-label">Potential</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── VISION ────────────────────────── -->
+  <section id="vision">
+    <div class="container">
+      <span class="section-label reveal">01 — Vision</span>
+      <div class="vision-grid">
+        <div class="vision-left">
+          <h2 class="section-title reveal">An <em>Afrofuturist</em> Ecological Capital</h2>
+          <p class="vision-body reveal">Hexameridian is envisioned as a next-generation, self-functioning lake city — structured around a strong civic-economic core and expandable hexagonal geometry. It is not just a development; it is a <strong>city system</strong> capable of incremental growth, adaptive reuse, and long-term resilience.</p>
+          <p class="vision-body reveal">Grounded in Ghanaian spatial logic, ecological wisdom, and communal life, Hexameridian integrates infrastructure, environment, economy, and community into one cohesive framework.</p>
+          <blockquote class="vision-quote reveal">
+            <p>"A city designed too perfectly on paper is usually fragile in real life."</p>
+            <cite>— Jane Jacobs</cite>
+          </blockquote>
+        </div>
+        <div class="vision-right">
+          <div class="vision-pillars">
+            <div class="pillar reveal">
+              <div class="pillar-icon">⬡</div>
+              <h3>Hexagonal Planning</h3>
+              <p>Six radiating arms from a central civic core, each a specialised district capable of independent operation.</p>
+            </div>
+            <div class="pillar reveal">
+              <div class="pillar-icon">🌿</div>
+              <h3>Ecological Ring</h3>
+              <p>A continuous green-blue ring connecting all districts, providing flood control, recreation, and carbon sequestration.</p>
+            </div>
+            <div class="pillar reveal">
+              <div class="pillar-icon">⚡</div>
+              <h3>Self-Functioning</h3>
+              <p>Renewable energy, smart water systems, circular economy, and digital infrastructure power a fully autonomous city.</p>
+            </div>
+            <div class="pillar reveal">
+              <div class="pillar-icon">🌊</div>
+              <h3>Waterfront Integration</h3>
+              <p>Marinas, water transport, and waterfront living form a vital economic artery along the Volta Lake shore.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ZONES ─────────────────────────── -->
+  <section id="zones">
+    <div class="zones-bg"></div>
+    <div class="container">
+      <span class="section-label light reveal">02 — City Structure</span>
+      <h2 class="section-title light reveal">Three Zones.<br><em>One Living System.</em></h2>
+      <div class="zones-row">
+        <div class="zone-card reveal">
+          <div class="zone-number">01</div>
+          <h3>Central Civic Core</h3>
+          <p class="zone-subtitle">The Brain &amp; Identity</p>
+          <p>Government, finance, culture, and commerce form the symbolic heart — hyper-accessible and landmark-defining.</p>
+          <ul>
+            <li>Government &amp; Administration</li>
+            <li>Financial Headquarters</li>
+            <li>Cultural Identity Landmarks</li>
+            <li>Convention &amp; Exhibition Hub</li>
+          </ul>
+        </div>
+        <div class="zone-card zone-card--featured reveal">
+          <div class="zone-number">02</div>
+          <h3>Eco-Ring</h3>
+          <p class="zone-subtitle">Environmental Life Support</p>
+          <p>A living green-blue belt that connects all districts socially and environmentally while generating tourism economy.</p>
+          <ul>
+            <li>Flood Control Wetlands</li>
+            <li>Urban Forests &amp; Carbon Sinks</li>
+            <li>Recreation &amp; Wellness Zones</li>
+            <li>Urban Agriculture Belts</li>
+          </ul>
+        </div>
+        <div class="zone-card reveal">
+          <div class="zone-number">03</div>
+          <h3>Development Arms</h3>
+          <p class="zone-subtitle">The Wheel of the City</p>
+          <p>Six semi-independent districts each with a specialised economic and social function, growing incrementally.</p>
+          <ul>
+            <li>Mobility &amp; Airport Corridor</li>
+            <li>Education &amp; Innovation</li>
+            <li>Health &amp; Emergency Services</li>
+            <li>Industrial &amp; Circular Economy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DISTRICTS ──────────────────────── -->
+  <section id="districts">
+    <div class="container">
+      <span class="section-label reveal">03 — Development Arms</span>
+      <h2 class="section-title reveal">Six Districts.<br><em>One Vision.</em></h2>
+      <div class="districts-grid">
+        <div class="district-card reveal">
+          <div class="district-num">ARM 01</div>
+          <div class="district-icon">✈</div>
+          <h3>Mobility, Airport &amp; Logistics</h3>
+          <p>The external gateway — featuring a mini airport, freight depots, drone testing zones, and electric mobility infrastructure that drives regional trade.</p>
+          <span class="district-tag">Economic Gateway</span>
+        </div>
+        <div class="district-card reveal">
+          <div class="district-num">ARM 02</div>
+          <div class="district-icon">🎓</div>
+          <h3>Education, Innovation &amp; Knowledge</h3>
+          <p>Universities, research labs, innovation incubators, and STEM schools form a long-term intellectual growth engine attracting global partnerships.</p>
+          <span class="district-tag">Knowledge Economy</span>
+        </div>
+        <div class="district-card reveal">
+          <div class="district-num">ARM 03</div>
+          <div class="district-icon">🏥</div>
+          <h3>Health, Emergency &amp; Institutional</h3>
+          <p>Teaching hospitals, specialist centres, wellness villages, and pharmaceutical labs create a medical tourism destination with deep social resilience.</p>
+          <span class="district-tag">Human Security</span>
+        </div>
+        <div class="district-card reveal">
+          <div class="district-num">ARM 04</div>
+          <div class="district-icon">🏭</div>
+          <h3>Industrial &amp; Circular Economy</h3>
+          <p>Light manufacturing, agro-processing, recycling, and green material production reduce import reliance and build a self-sufficient urban economy.</p>
+          <span class="district-tag">Self-Sufficiency</span>
+        </div>
+        <div class="district-card reveal">
+          <div class="district-num">ARM 05</div>
+          <div class="district-icon">🏘</div>
+          <h3>Community Residential District</h3>
+          <p>Walkable courtyard housing, markets, schools, parks, and community centres create stable, family-oriented neighbourhoods with strong social identity.</p>
+          <span class="district-tag">Community Living</span>
+        </div>
+        <div class="district-card reveal">
+          <div class="district-num">ARM 06</div>
+          <div class="district-icon">🌊</div>
+          <h3>Waterfront Lifestyle &amp; Tourism</h3>
+          <p>Villas, resorts, marinas, promenades, and floating architecture create a scenic destination driving tourism investment along the Volta Lake shore.</p>
+          <span class="district-tag">Tourism &amp; Luxury</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── IMPACT ─────────────────────────── -->
+  <section id="impact">
+    <div class="impact-bg"></div>
+    <div class="container">
+      <span class="section-label light reveal">04 — Project Impact</span>
+      <h2 class="section-title light reveal">Built for People.<br><em>Built for the Future.</em></h2>
+      <div class="impact-grid">
+        <div class="impact-item reveal">
+          <div class="impact-icon">📈</div>
+          <h3>Regional Economic Growth</h3>
+          <p>Diversified revenue streams through flexible zoning, tourism, real estate, industrial production, and knowledge economy.</p>
+        </div>
+        <div class="impact-item reveal">
+          <div class="impact-icon">👷</div>
+          <h3>Employment Creation</h3>
+          <p>Jobs across every skill level — from logistics and manufacturing to education, healthcare, and hospitality.</p>
+        </div>
+        <div class="impact-item reveal">
+          <div class="impact-icon">🌱</div>
+          <h3>Sustainable Urban Living</h3>
+          <p>Renewable energy, smart water recycling, flood-resilient landscapes, and circular economy systems embedded throughout.</p>
+        </div>
+        <div class="impact-item reveal">
+          <div class="impact-icon">🌍</div>
+          <h3>Global City Branding</h3>
+          <p>A landmark that positions Ghana as a leader in Afrofuturist design, smart city innovation, and lakeside urbanism.</p>
+        </div>
+        <div class="impact-item reveal">
+          <div class="impact-icon">🏗</div>
+          <h3>Infrastructure Resilience</h3>
+          <p>Built to be functional at every phase — incremental growth means the city works on day one and improves indefinitely.</p>
+        </div>
+        <div class="impact-item reveal">
+          <div class="impact-icon">🎨</div>
+          <h3>Cultural Heritage</h3>
+          <p>Architecture from modern towers to deeply Afrocentric structures, celebrating Ghanaian spatial logic and communal life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TRANSPORT ──────────────────────── -->
+  <section id="transport">
+    <div class="container">
+      <span class="section-label reveal">05 — Transport Spine</span>
+      <div class="transport-grid">
+        <div>
+          <h2 class="section-title reveal">Moving the City<br><em>Forward.</em></h2>
+          <p class="transport-lead reveal">Hexameridian's transport network is designed for flow, sustainability, and equity — connecting every arm to the civic core and the lake.</p>
+          <div class="transport-modes">
+            <div class="mode reveal"><span class="mode-dot mode-brt"></span><span>Electric BRT System linking all arms</span></div>
+            <div class="mode reveal"><span class="mode-dot mode-auto"></span><span>Autonomous shuttle loops</span></div>
+            <div class="mode reveal"><span class="mode-dot mode-cycle"></span><span>Cycling highways throughout</span></div>
+            <div class="mode reveal"><span class="mode-dot mode-walk"></span><span>Pedestrian boulevards &amp; plazas</span></div>
+            <div class="mode reveal"><span class="mode-dot mode-water"></span><span>Water ferry network on Volta Lake</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="hex-diagram reveal">
+            <svg class="hex-svg-lines" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line x1="200" y1="200" x2="200" y2="62"  stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5"/>
+              <line x1="200" y1="200" x2="330" y2="131" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5"/>
+              <line x1="200" y1="200" x2="330" y2="269" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5"/>
+              <line x1="200" y1="200" x2="200" y2="338" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5"/>
+              <line x1="200" y1="200" x2="70"  y2="269" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5"/>
+              <line x1="200" y1="200" x2="70"  y2="131" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5"/>
+              <circle cx="200" cy="200" r="56"  fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.25"/>
+              <circle cx="200" cy="200" r="105" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.1" stroke-dasharray="6,6"/>
+            </svg>
+            <div class="hex-center">CIVIC<br>CORE</div>
+            <div class="hex-arm arm-1">ARM 1<br><small>Mobility</small></div>
+            <div class="hex-arm arm-2">ARM 2<br><small>Education</small></div>
+            <div class="hex-arm arm-3">ARM 3<br><small>Health</small></div>
+            <div class="hex-arm arm-4">ARM 4<br><small>Industry</small></div>
+            <div class="hex-arm arm-5">ARM 5<br><small>Community</small></div>
+            <div class="hex-arm arm-6">ARM 6<br><small>Waterfront</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ────────────────────────── -->
+  <section id="gallery">
+    <div class="container-wide">
+      <span class="section-label reveal">06 — City Renders</span>
+      <h2 class="section-title reveal">See the <em>Future</em></h2>
+      <div class="gallery-marquee">
+        <div class="marquee-track">
+          <div class="render-card"><div class="render-img render-img-1"></div><div class="render-label">Aerial Master Plan</div></div>
+          <div class="render-card"><div class="render-img render-img-2"></div><div class="render-label">Civic Core District</div></div>
+          <div class="render-card"><div class="render-img render-img-3"></div><div class="render-label">Waterfront Living</div></div>
+          <div class="render-card"><div class="render-img render-img-4"></div><div class="render-label">Eco-Ring Greenway</div></div>
+          <div class="render-card"><div class="render-img render-img-5"></div><div class="render-label">Innovation District</div></div>
+          <!-- duplicate for seamless loop -->
+          <div class="render-card"><div class="render-img render-img-1"></div><div class="render-label">Aerial Master Plan</div></div>
+          <div class="render-card"><div class="render-img render-img-2"></div><div class="render-label">Civic Core District</div></div>
+          <div class="render-card"><div class="render-img render-img-3"></div><div class="render-label">Waterfront Living</div></div>
+          <div class="render-card"><div class="render-img render-img-4"></div><div class="render-label">Eco-Ring Greenway</div></div>
+          <div class="render-card"><div class="render-img render-img-5"></div><div class="render-label">Innovation District</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LESSONS ────────────────────────── -->
+  <section id="lessons">
+    <div class="container">
+      <span class="section-label reveal">07 — Lessons Learned</span>
+      <h2 class="section-title reveal">We Studied<br><em>What Fails.</em></h2>
+      <p class="lessons-intro reveal">Hexameridian is designed with eyes wide open — studying both the failures and triumphs of global megacity projects to ensure this city is built for <em>people</em>, not prestige.</p>
+      <div class="lessons-row">
+        <div class="lesson lesson--fail reveal">
+          <div class="lesson-tag fail-tag">⚠ Failure Pattern</div>
+          <h4>Investment Over Inhabitation</h4>
+          <p>Projects like Forest City (Malaysia) and Eko Atlantic (Lagos) failed by prioritising real estate value over genuine community. The result: ghost cities and social exclusion.</p>
+        </div>
+        <div class="lesson lesson--success reveal">
+          <div class="lesson-tag success-tag">✓ Our Approach</div>
+          <h4>Infrastructure Before Speculation</h4>
+          <p>Like Curitiba and Shenzhen, Hexameridian builds infrastructure first, grows incrementally, and keeps the city functional and inhabited at every phase — not just at completion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────── -->
+  <section id="contact">
+    <div class="contact-bg"></div>
+    <div class="container">
+      <span class="section-label light reveal">08 — Contact</span>
+      <h2 class="section-title light reveal">Join the<br><em>Journey.</em></h2>
+      <p class="contact-intro reveal">Whether you're an investor, partner, government body, or visionary — Hexameridian welcomes those who believe in building cities that last.</p>
+      <div class="contact-methods">
+        <a href="mailto:hexameridian@gmail.com" class="contact-card reveal">
+          <div class="contact-card-icon">✉</div>
+          <div class="contact-card-body">
+            <h3>Email Us</h3>
+            <p>hexameridian@gmail.com</p>
+            <span class="contact-action">Send a Message →</span>
+          </div>
+        </a>
+        <a href="https://wa.me/447458913199" target="_blank" rel="noopener" class="contact-card reveal">
+          <div class="contact-card-icon">💬</div>
+          <div class="contact-card-body">
+            <h3>WhatsApp</h3>
+            <p>+44 7458 913199</p>
+            <span class="contact-action">Start a Chat →</span>
+          </div>
+        </a>
+        <a href="tel:+447458913199" class="contact-card reveal">
+          <div class="contact-card-icon">📞</div>
+          <div class="contact-card-body">
+            <h3>Call Us</h3>
+            <p>+44 7458 913199</p>
+            <span class="contact-action">Dial Now →</span>
+          </div>
+        </a>
+      </div>
+      <div class="contact-also">
+        <p>Reach Les.Build Architects directly: <a href="mailto:leslieasiedu1@gmail.com">leslieasiedu1@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────── -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-hex large">⬡</span>
+          <span class="footer-name">HEXAMERIDIAN</span>
+          <p>Mega City Design · Ghana</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#vision">Vision</a>
+          <a href="#districts">Districts</a>
+          <a href="#impact">Impact</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Hexameridian · Les.Build Architects · All Rights Reserved</p>
+        <p class="footer-credit">Designed for the Future of Ghana</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  'use strict';
+
+  /* ── NAV SCROLL ─────────────────── */
+  const navbar = document.getElementById('navbar');
+  const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 50);
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ── HAMBURGER ──────────────────── */
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('nav-links');
+
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    hamburger.classList.toggle('active', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    hamburger.classList.remove('active');
+    document.body.style.overflow = '';
+  }));
+
+  /* ── SCROLL REVEAL ──────────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const i = +entry.target.dataset.ri || 0;
+        setTimeout(() => entry.target.classList.add('visible'), i * 70);
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+  revealEls.forEach((el, i) => { el.dataset.ri = i % 7; revealObs.observe(el); });
+
+  /* ── ACTIVE NAV LINK ────────────── */
+  const sections = document.querySelectorAll('section[id]');
+  const navAs    = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 110) cur = s.id; });
+    navAs.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--gold)' : '';
+    });
+  }, { passive: true });
+
+  /* ── HEX DIAGRAM HOVER ──────────── */
+  document.querySelectorAll('.hex-arm').forEach(arm => {
+    arm.addEventListener('mouseenter', () => { arm.style.background = 'var(--gold)'; arm.style.color = 'var(--black)'; });
+    arm.addEventListener('mouseleave', () => { arm.style.background = ''; arm.style.color = ''; });
+  });
+
+  /* ── DISTRICT CARD 3D TILT (desktop only) ── */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.district-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top)  / r.height - 0.5) * -5;
+        const ry = ((e.clientX - r.left) / r.width  - 0.5) *  5;
+        card.style.transform = `translateY(-4px) perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  }
+
+  /* ── STAT COUNTER ───────────────── */
+  const cntObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target, val = el.textContent;
+      if (!isNaN(val)) {
+        const end = +val, t0 = performance.now();
+        const tick = t => {
+          const p = Math.min((t - t0) / 1200, 1);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+      cntObs.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.stat-num').forEach(el => cntObs.observe(el));
+
+  /* ── REDUCED MOTION ─────────────── */
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    const sheet = document.createElement('style');
+    sheet.textContent = '*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }';
+    document.head.appendChild(sheet);
+  }
+  </script>
+</body>
+</html>
